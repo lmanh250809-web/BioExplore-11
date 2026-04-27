@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>BioExplore 11 – Chạm vào thế giới sinh học 3D</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Overlay nền mờ cho popup -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+
+  <!-- Popup Modal chính -->
+  <div class="modal" id="topicModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Tiêu đề chủ đề</h2>
+        <button class="modal-close" id="closeModalBtn" aria-label="Đóng popup">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Nội dung được JavaScript điền -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Trang chủ -->
+  <header class="main-header">
+    <div class="header-content">
+      <h1 class="site-title">🌿 BioExplore 11: Chạm vào thế giới sinh học 3D</h1>
+      <p class="site-subtitle">Biến những kiến thức trừu tượng thành hình ảnh sinh động giúp bạn làm chủ chương trình Sinh học 11.</p>
+      <button id="darkModeToggle" class="dark-mode-btn" aria-label="Chuyển chế độ tối/sáng" title="Chế độ tối">🌙</button>
+    </div>
+  </header>
+
+  <!-- Thanh tìm kiếm và bộ lọc -->
+  <div class="search-filter-container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Nhập tên chủ đề hoặc tag..." aria-label="Tìm kiếm chủ đề">
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">Tất cả</button>
+      <button class="filter-btn" data-filter="dong-vat">🦴 Động vật & Người</button>
+      <button class="filter-btn" data-filter="thuc-vat">🌱 Thực vật</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="topic-grid" id="topicGrid">
+      <!-- Card 1: Synapse -->
+      <div class="topic-card" data-topic="synapse" data-category="dong-vat">
+        <span class="card-tag">#SinhHọcĐộngVật</span>
+        <div class="card-thumb">
+          <img src="https://images.openai.com/static-rsc-4/Jwp61ENdbbw5pWhuTGjcrogDEnx9yiIZodDSvUyFzFAHHgtq-v8IQ4PoBSj58i52NR-OFtod9_XVQI62d5UVUash7VD2twOduUxb-WXo1H1OTWXOhORAci7nYk9N5K4_YUu0YU5JBpTRzdKZejYkf9xpH1ZFLwJ_FkXdFZf6Ew5vxfw04yY2k2WVkU9fDmMw?purpose=inline" alt="Cấu trúc synapse">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Truyền tin thần kinh qua synapse</h3>
+          <p class="card-desc">Khám phá cấu tạo và cơ chế dẫn truyền xung thần kinh qua khe synapse.</p>
+          <span class="card-cta">⚡ Khám phá ngay</span>
+        </div>
+        <span class="card-3d-icon" title="Mô hình 3D tương tác">🔄</span>
+      </div>
+
+      <!-- Card 2: Khí khổng -->
+      <div class="topic-card" data-topic="stomata" data-category="thuc-vat">
+        <span class="card-tag">#SinhHọcThựcVật</span>
+        <div class="card-thumb">
+          <img src="https://images.openai.com/static-rsc-4/xB4BSwJXGqXs72cGs53UxqyHwpLvY7aH9ZQ1HPCkZHuZtg6X0n-YCFEHV0uDNhR_d0pV2iZXx-7J48IM5DiM9HR23IjyQk6MnSMMzkIxZHABPQDm4Z-jCe7rAZ357SR4lQlt6gb5NWsUAQih9UOwa8CQGMtFpQM-M80UN13KogY?purpose=inline" alt="Tế bào bảo vệ khí khổng">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Cơ chế đóng mở khí khổng</h3>
+          <p class="card-desc">Tìm hiểu vai trò tế bào bảo vệ và sự điều tiết nước, khí ở thực vật.</p>
+          <span class="card-cta">💧 Khám phá ngay</span>
+        </div>
+        <span class="card-3d-icon" title="Mô hình 3D tương tác">🔄</span>
+      </div>
+
+      <!-- Card 3: Quang hợp -->
+      <div class="topic-card" data-topic="photosynthesis" data-category="thuc-vat">
+        <span class="card-tag">#SinhHọcThựcVật</span>
+        <div class="card-thumb">
+          <img src="https://images.openai.com/static-rsc-4/BYmj_3NoR2LeFRm4bQEk5GoVf8T-vQtimsG0mp57_Fg-1RxNiht_wPuqRYtxqnmcxVzKRuE5OgCSkY3rnPqStkP38OO-QpycY7-Be9xBd24sqpSKe39EFGFjb65GpwELe6Wt3Iuz_DuTycIz48kTLRejTXDIxyNazwuoPJGgFAWl16FEDBZ5J6w9bLFGQxyq?purpose=fullsize" alt="Lục lạp">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Quang hợp ở thực vật</h3>
+          <p class="card-desc">Pha sáng, pha tối và phương trình tổng quát – nguồn sống của hành tinh.</p>
+          <span class="card-cta">☀️ Khám phá ngay</span>
+        </div>
+        <span class="card-3d-icon" title="Mô hình 3D tương tác">🔄</span>
+      </div>
+
+      <!-- Card 4: Vận chuyển nước -->
+      <div class="topic-card" data-topic="waterTransport" data-category="thuc-vat">
+        <span class="card-tag">#SinhHọcThựcVật</span>
+        <div class="card-thumb">
+          <img src="https://images.openai.com/static-rsc-4/BYmj_3NoR2LeFRm4bQEk5GoVf8T-vQtimsG0mp57_Fg-1RxNiht_wPuqRYtxqnmcxVzKRuE5OgCSkY3rnPqStkP38OO-QpycY7-Be9xBd24sqpSKe39EFGFjb65GpwELe6Wt3Iuz_DuTycIz48kTLRejTXDIxyNazwuoPJGgFAWl16FEDBZ5J6w9bLFGQxyq?purpose=fullsize" alt="Mạch gỗ">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Vận chuyển nước và chất trong cây</h3>
+          <p class="card-desc">Dòng mạch gỗ, lực liên kết – kéo và quá trình thoát hơi nước.</p>
+          <span class="card-cta">🌳 Khám phá ngay</span>
+        </div>
+        <span class="card-3d-icon" title="Mô hình 3D tương tác">🔄</span>
+      </div>
+
+      <!-- Card 5: Phản xạ ở người -->
+      <div class="topic-card" data-topic="reflex" data-category="dong-vat">
+        <span class="card-tag">#SinhHọcĐộngVật</span>
+        <div class="card-thumb">
+          <img src="https://images.openai.com/static-rsc-4/0Jb6xGRZr8nl67Lyjt0acrpi2fUqNAMfZ9JhigjnaBDtntv-MrPTFgg1Wk8F7VEChvdExz6LZj34wCISDrRy8C1fXeqHorbX2I-7UWtiKytFCnhSyA1bmK-t7iqVIfeD2x5WoioRe6iZCyEDLV-FC8DajF11KcqhBPiU1IXcCWLTsx_BgwQ_lA1rK-rNIZub?purpose=fullsize" alt="Cấu tạo mắt">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Phản xạ ở người</h3>
+          <p class="card-desc">Khám phá cơ chế thị giác, thính giác và đường dẫn truyền thần kinh.</p>
+          <span class="card-cta">🧠 Khám phá ngay</span>
+        </div>
+        <span class="card-3d-icon" title="Mô hình 3D tương tác">🔄</span>
+      </div>
+
+      <!-- Card 6: Sinh sản hữu tính ở người -->
+      <div class="topic-card" data-topic="reproduction" data-category="dong-vat">
+        <span class="card-tag">#SinhHọcĐộngVật</span>
+        <div class="card-thumb">
+          <img src="https://images.openai.com/static-rsc-4/gPu_B9gXnWyvowRSoXl6yIHXTSDmcZk8gpHfq50pydItL1yN3g2NUncdLRAF4a7i99KrAHPSGtwOliC5Lc4UvNdOWJHQIQsnSvgpPFE5sqw1OFNnP3S_ZorNGicA2K6_O1ApZCDHfsuoR52cwNTkHFQ5Qa9sHrvQbdPxfaSIwSrWtevEaoiHj5wquUgw6Q_A?purpose=inline" alt="Quá trình sinh tinh">
+        </div>
+        <div class="card-content">
+          <h3 class="card-title">Sinh sản hữu tính ở người</h3>
+          <p class="card-desc">Quá trình tạo giao tử, thụ tinh và phát triển phôi thai.</p>
+          <span class="card-cta">🧬 Khám phá ngay</span>
+        </div>
+        <span class="card-3d-icon" title="Mô hình 3D tương tác">🔄</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <p>© 2026 BioExplore 11 – Tài liệu học tập trực quan dành cho học sinh lớp 11.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
